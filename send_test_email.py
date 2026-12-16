@@ -13,6 +13,10 @@ from send_gmail import send_email
 
 
 def main():
+    if len(sys.argv) != 2:
+        sys.exit("Usage: python send_test_email.py you@example.com")
+    recipient = sys.argv[1]
+
     # Configuration
     symbol = "VOO"
     source = "alpaca"
@@ -138,7 +142,6 @@ def main():
         inline_images = None
 
     # Send email
-    recipient = "me@jeremywhittaker.com"
     subject = f"📈 [TEST] Regression Band Alert: {symbol} → {'+' if current_band > 0 else ''}{current_band}σ"
 
     print(f"Sending test email to {recipient}...")
